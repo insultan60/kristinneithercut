@@ -16,6 +16,20 @@ export default function StoryHero({ frames, caption, href }: { frames: Frame[]; 
   const wrap = useRef<HTMLElement>(null);
   const vid = useRef<HTMLVideoElement>(null);
   const [p, setP] = useState(0);
+  const [ready, setReady] = useState(false);
+
+  // Download the whole clip first (blob URL) so seeking never waits on the network.
+  useEffect(() => {
+    const v = vid.current; if (!v) return;
+    let url = "", off = false;
+    const ok = () => setReady(true);
+    v.addEventListener("loadeddata", ok);
+    fetch(VIDEO)
+      .then((r) => r.blob())
+      .then((b) => { if (off) return; url = URL.createObjectURL(b); v.src = url; v.load(); })
+      .catch(() => { if (!off) { v.src = VIDEO; } });
+    return () => { off = true; v.removeEventListener("loadeddata", ok); if (url) URL.revokeObjectURL(url); };
+  }, []);
 
   useEffect(() => {
     const el = wrap.current, v = vid.current;
@@ -58,15 +72,23 @@ export default function StoryHero({ frames, caption, href }: { frames: Frame[]; 
   return (
     <section ref={wrap} className="relative h-[400svh] bg-charcoal text-white">
       <div className="sticky top-0 isolate h-[100svh] w-full overflow-hidden">
+        {/* Until the clip is ready, the listing photos change with the scroll instead. */}
+        {frames.map((f, n) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={f.src}
+            src={f.src}
+            alt={n === 0 ? caption : ""}
+            className={`absolute inset-0 -z-30 h-full w-full object-cover transition-opacity duration-700 ${n === Math.min(frames.length - 1, Math.floor(p * frames.length)) ? "opacity-100" : "opacity-0"}`}
+          />
+        ))}
         <video
           ref={vid}
-          src={VIDEO}
-          poster={frames[0]?.src}
           muted
           playsInline
           preload="auto"
           aria-hidden
-          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          className={`absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(26,24,21,.72)_0%,rgba(26,24,21,.25)_34%,rgba(26,24,21,.3)_58%,rgba(26,24,21,.88)_100%)]" aria-hidden />
 

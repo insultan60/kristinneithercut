@@ -5,6 +5,7 @@ import RecordSale from "@/components/RecordSale";
 import Reveal from "@/components/Reveal";
 import StoryHero from "@/components/StoryHero";
 import { SqButton, TLink } from "@/components/ui";
+import PathPointer from "@/components/PathPointer";
 import { STATS, about, agent, concierge, getListing, guides, listings, lp, mailto, neighborhoods, sold, tel, testimonials } from "@/lib/site";
 
 const RECORD = "1827368449529580673-820-e-grinnell-dr";
@@ -29,6 +30,7 @@ export default function Home() {
 
   return (
     <>
+      <PathPointer />
       <StoryHero
         caption={`${record.street}, ${record.city} · Sold ${record.price}`}
         href={`/properties/${record.slug}`}

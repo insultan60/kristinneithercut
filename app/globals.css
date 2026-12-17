@@ -106,8 +106,8 @@ body { background: var(--color-cream); color: var(--color-ink); }
 .motion .reveal.in .wipe { clip-path: inset(0 0 0 0); }
 .motion .reveal.in .wipe img { transform: scale(1); }
 /* Buy/Sell panel: photo grows out from the centre on hover */
-.pour { clip-path: circle(0% at 50% 50%); transition: clip-path 1s cubic-bezier(.76,0,.24,1); }
-.path:hover .pour, .path:focus-visible .pour { clip-path: circle(75% at 50% 50%); }
+.pour { clip-path: circle(0% at var(--x,50%) var(--y,50%)); transition: clip-path 1s cubic-bezier(.76,0,.24,1); }
+.path:hover .pour, .path:focus-visible .pour { clip-path: circle(150% at var(--x,50%) var(--y,50%)); }
 .path .path-t { transition: color .7s; }
 .path:hover .path-t, .path:focus-visible .path-t { color: #f4f3ec; }
 /* Underline-only form fields */
