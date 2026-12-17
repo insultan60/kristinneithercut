@@ -8,7 +8,7 @@ type Frame = { src: string; label: string };
 
 // Free Pexels stock clip (Hamza Awan, Pexels licence): drone pass over a modern home.
 // Re-encoded locally with every frame a keyframe so scroll-scrubbing is smooth.
-const VIDEO = "/video/hero-scrub.mp4";
+const VIDEO = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/video/hero-scrub.mp4`;
 const CHAPTERS = ["The Neighborhood", "The Approach", "The Home", "Your Next Move"];
 
 /** Pinned hero: scrolling scrubs the video and fills the four chapter bars. */
