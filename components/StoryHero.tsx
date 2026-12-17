@@ -8,7 +8,10 @@ type Frame = { src: string; label: string };
 
 // Free Pexels stock clip (Hamza Awan, Pexels licence): drone pass over a modern home.
 // Re-encoded locally with every frame a keyframe so scroll-scrubbing is smooth.
-const VIDEO = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/video/hero-scrub.mp4`;
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const VIDEO = `${BASE}/video/hero-scrub.mp4`;
+const VIDEO_LITE = `${BASE}/video/hero-lite.mp4`;
+const POSTER = `${BASE}/video/hero-poster.jpg`;
 const CHAPTERS = ["The Neighborhood", "The Approach", "The Home", "Your Next Move"];
 
 /** Pinned hero: scrolling scrubs the video and fills the four chapter bars. */
@@ -18,17 +21,23 @@ export default function StoryHero({ frames, caption, href }: { frames: Frame[]; 
   const [p, setP] = useState(0);
   const [ready, setReady] = useState(false);
 
-  // Download the whole clip first (blob URL) so seeking never waits on the network.
+  // Load in tiers: 0.5 MB low-res clip first (scrubs within a second), then swap in the sharp one.
   useEffect(() => {
     const v = vid.current; if (!v) return;
-    let url = "", off = false;
+    const urls: string[] = []; let off = false;
     const ok = () => setReady(true);
     v.addEventListener("loadeddata", ok);
-    fetch(VIDEO)
-      .then((r) => r.blob())
-      .then((b) => { if (off) return; url = URL.createObjectURL(b); v.src = url; v.load(); })
-      .catch(() => { if (!off) { v.src = VIDEO; } });
-    return () => { off = true; v.removeEventListener("loadeddata", ok); if (url) URL.revokeObjectURL(url); };
+    const swap = (u: string) => {
+      const t = v.currentTime;
+      v.src = u;
+      v.addEventListener("loadeddata", () => { v.currentTime = t; }, { once: true });
+    };
+    const get = (u: string) => fetch(u).then((r) => r.blob()).then((b) => { const x = URL.createObjectURL(b); urls.push(x); return x; });
+    get(VIDEO_LITE)
+      .then((u) => { if (!off) swap(u); return get(VIDEO); })
+      .then((u) => { if (!off) swap(u); })
+      .catch(() => { if (!off && !v.src) v.src = VIDEO; });
+    return () => { off = true; v.removeEventListener("loadeddata", ok); urls.forEach(URL.revokeObjectURL); };
   }, []);
 
   useEffect(() => {
@@ -72,23 +81,16 @@ export default function StoryHero({ frames, caption, href }: { frames: Frame[]; 
   return (
     <section ref={wrap} className="relative h-[400svh] bg-charcoal text-white">
       <div className="sticky top-0 isolate h-[100svh] w-full overflow-hidden">
-        {/* Until the clip is ready, the listing photos change with the scroll instead. */}
-        {frames.map((f, n) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={f.src}
-            src={f.src}
-            alt={n === 0 ? caption : ""}
-            className={`absolute inset-0 -z-30 h-full w-full object-cover transition-opacity duration-700 ${n === Math.min(frames.length - 1, Math.floor(p * frames.length)) ? "opacity-100" : "opacity-0"}`}
-          />
-        ))}
+        {/* The clip's own first frame shows instantly while the video loads. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={POSTER} alt="" fetchPriority="high" className="absolute inset-0 -z-30 h-full w-full object-cover" />
         <video
           ref={vid}
           muted
           playsInline
           preload="auto"
           aria-hidden
-          className={`absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-1000 ${ready ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-500 ${ready ? "opacity-100" : "opacity-0"}`}
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(26,24,21,.72)_0%,rgba(26,24,21,.25)_34%,rgba(26,24,21,.3)_58%,rgba(26,24,21,.88)_100%)]" aria-hidden />
 
