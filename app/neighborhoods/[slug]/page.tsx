@@ -46,7 +46,7 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
           <Reveal><SectionHead index="01" eyebrow="Area Overview" title="Overview for" italic={`${n.name}, CA`} align="left" lead={n.overview ? `${n.overview}.` : undefined} /></Reveal>
           <dl className="mt-12 grid grid-cols-2 gap-3 md:grid-cols-5">
             {facts.map(([k, v, note], i) => (
-              <Reveal key={k} delay={i * 60} className="rounded-[22px] border border-line bg-white p-6">
+              <Reveal key={k} delay={i * 60} className=" border border-line bg-white p-6">
                 <dt className="text-[10.5px] font-semibold tracking-[0.18em] text-muted uppercase">{k}</dt>
                 <dd className="tnum mt-4 font-serif text-[38px] leading-none">{v}</dd>
                 <dd className="mt-3 text-[12.5px] text-taupe">{note}</dd>
@@ -74,7 +74,7 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
           <p className="text-[10.5px] font-semibold tracking-[0.28em] text-muted uppercase">Explore Other Neighborhoods</p>
           <div className="mt-6 flex flex-wrap gap-3">
             {others.map((o) => (
-              <Link key={o.slug} href={`/neighborhoods/${o.slug}`} className="rounded-full border border-ink/20 px-6 py-3 text-[14px] font-medium transition hover:border-ink hover:bg-ink hover:text-white">{o.name}</Link>
+              <Link key={o.slug} href={`/neighborhoods/${o.slug}`} className=" border border-ink/20 px-6 py-3 text-[14px] font-medium transition hover:border-ink hover:bg-ink hover:text-white">{o.name}</Link>
             ))}
           </div>
         </div>

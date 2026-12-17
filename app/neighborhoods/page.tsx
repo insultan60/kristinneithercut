@@ -15,11 +15,11 @@ export default function NeighborhoodsPage() {
         <div className="mx-auto grid max-w-[1280px] gap-6 md:grid-cols-2">
           {neighborhoods.map((n, i) => (
             <Reveal key={n.slug} delay={(i % 2) * 100}>
-              <Link href={`/neighborhoods/${n.slug}`} className="group block overflow-hidden rounded-[26px] border border-line bg-white">
+              <Link href={`/neighborhoods/${n.slug}`} className="group block overflow-hidden border border-line bg-white">
                 <div className="img-zoom relative h-[340px] overflow-hidden md:h-[400px]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={n.image} alt={n.name} className="h-full w-full object-cover" />
-                  <span className="absolute top-5 left-5 rounded-full bg-white/92 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase backdrop-blur">
+                  <span className="absolute top-5 left-5 bg-white/92 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] uppercase backdrop-blur">
                     {listingsIn(n.name).length} properties
                   </span>
                 </div>
@@ -33,7 +33,7 @@ export default function NeighborhoodsPage() {
                       {n.walk && <span>Walk Score {n.walk}</span>}
                     </p>
                   </div>
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-ink/20 transition group-hover:bg-ink group-hover:text-white"><IconArrowUR className="h-4 w-4" /></span>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center border border-ink/20 transition group-hover:bg-ink group-hover:text-white"><IconArrowUR className="h-4 w-4" /></span>
                 </div>
               </Link>
             </Reveal>

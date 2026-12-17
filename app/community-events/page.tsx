@@ -14,7 +14,7 @@ export default function EventsPage() {
       <section className="px-5 py-24 md:px-10">
         <div className="mx-auto max-w-[1280px]">
           <Reveal>
-            <Link href={`/community-events/${first.slug}`} className="group grid overflow-hidden rounded-[30px] border border-line bg-white lg:grid-cols-2">
+            <Link href={`/community-events/${first.slug}`} className="group grid overflow-hidden border border-line bg-white lg:grid-cols-2">
               <div className="img-zoom h-[340px] overflow-hidden bg-sand lg:h-[460px]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={first.image} alt="" className="h-full w-full object-cover" />
@@ -29,7 +29,7 @@ export default function EventsPage() {
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((e, i) => (
               <Reveal key={e.slug} delay={(i % 3) * 90}>
-                <Link href={`/community-events/${e.slug}`} className="group block overflow-hidden rounded-[26px] border border-line bg-white">
+                <Link href={`/community-events/${e.slug}`} className="group block overflow-hidden border border-line bg-white">
                   <div className="img-zoom aspect-[4/3.2] overflow-hidden bg-sand">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     {e.image && <img src={e.image} alt="" className="h-full w-full object-cover" />}

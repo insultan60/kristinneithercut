@@ -13,8 +13,8 @@ export default function SiteFooter() {
   return (
     <>
       {/* Closing call to action ("Work With Kristin" on her current site) */}
-      <section className="bg-cream px-3 pb-3 md:px-5 md:pb-5">
-        <div className="relative isolate overflow-hidden rounded-[34px] bg-espresso px-6 py-24 text-center text-white md:py-32">
+      <section className="footer-cta bg-cream px-3 pb-3 md:px-5 md:pb-5">
+        <div className="relative isolate overflow-hidden bg-espresso px-6 py-24 text-center text-white md:py-32">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={lp("7dadb6f0-b4ed-4dc6-9c22-fca9062c93c2")} alt="" loading="lazy" className="kenburns absolute inset-0 -z-20 h-full w-full object-cover opacity-55" />
           <div className="scrim absolute inset-0 -z-10" />

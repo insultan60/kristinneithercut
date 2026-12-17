@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Onest } from "next/font/google";
+import { Barlow_Condensed, Fraunces, Onest } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
 const body = Onest({ variable: "--font-body", subsets: ["latin"] });
+const condensed = Barlow_Condensed({ variable: "--font-condensed", subsets: ["latin"], weight: ["500", "600"] });
 const display = Fraunces({ variable: "--font-display", subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"] });
 
 export const metadata: Metadata = {
@@ -17,7 +18,7 @@ export const viewport: Viewport = { themeColor: "#1c1815" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${body.variable} ${display.variable} ${condensed.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

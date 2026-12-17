@@ -20,7 +20,7 @@ export default function TestimonialsPage() {
         <div className="mx-auto max-w-[1280px] columns-1 gap-6 md:columns-2 lg:columns-3">
           {testimonials.map((t, i) => (
             <Reveal key={i} className="mb-6 break-inside-avoid">
-              <figure className={`rounded-[26px] p-8 md:p-9 ${i % 4 === 0 ? "bg-espresso text-white" : "border border-line bg-white"}`}>
+              <figure className={` p-8 md:p-9 ${i % 4 === 0 ? "bg-espresso text-white" : "border border-line bg-white"}`}>
                 <span className={`flex gap-1 ${i % 4 === 0 ? "text-[#e0b39b]" : "text-clay"}`}>{Array.from({ length: 5 }, (_, k) => <IconStar key={k} className="h-3.5 w-3.5" />)}</span>
                 <blockquote className="mt-5 font-serif text-[19px] leading-[1.55]">&ldquo;{t.text}&rdquo;</blockquote>
                 <figcaption className={`mt-7 border-t pt-5 text-[13.5px] font-semibold ${i % 4 === 0 ? "border-white/15 text-white/80" : "border-line text-muted"}`}>{t.author}</figcaption>

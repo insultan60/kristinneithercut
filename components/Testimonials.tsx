@@ -20,7 +20,7 @@ export default function Testimonials({ index }: { index?: string }) {
           </Reveal>
           <Reveal className="flex items-center gap-3">
             {[-1, 1].map((d) => (
-              <button key={d} onClick={() => go(d)} aria-label={d < 0 ? "Previous reviews" : "Next reviews"} className="grid h-12 w-12 place-items-center rounded-full border border-white/30 transition hover:bg-white hover:text-ink">
+              <button key={d} onClick={() => go(d)} aria-label={d < 0 ? "Previous reviews" : "Next reviews"} className="grid h-12 w-12 place-items-center border border-white/30 transition hover:bg-white hover:text-ink">
                 {d < 0 ? "←" : "→"}
               </button>
             ))}
@@ -30,13 +30,13 @@ export default function Testimonials({ index }: { index?: string }) {
       </div>
       <div ref={rail} className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 md:scroll-px-10 md:px-10 xl:px-[max(2.5rem,calc((100vw-1280px)/2+2.5rem))]">
         {testimonials.map((t, i) => (
-          <figure key={i} className="flex w-[86vw] shrink-0 snap-start flex-col justify-between rounded-[26px] border border-white/12 bg-white/[0.04] p-8 sm:w-[440px] md:p-10">
+          <figure key={i} className="flex w-[86vw] shrink-0 snap-start flex-col justify-between border border-white/12 bg-white/[0.04] p-8 sm:w-[440px] md:p-10">
             <div>
               <span className="flex gap-1 text-[#e0b39b]">{Array.from({ length: 5 }, (_, k) => <IconStar key={k} className="h-3.5 w-3.5" />)}</span>
               <blockquote className="mt-6 line-clamp-[9] font-serif text-[19px] leading-[1.5] text-white/90">&ldquo;{t.text}&rdquo;</blockquote>
             </div>
             <figcaption className="mt-8 flex items-center gap-3 border-t border-white/12 pt-5">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-white/10 font-serif text-sm">{t.author.replace(/[^A-Z]/g, "").slice(0, 2) || "★"}</span>
+              <span className="grid h-10 w-10 place-items-center bg-white/10 font-serif text-sm">{t.author.replace(/[^A-Z]/g, "").slice(0, 2) || "★"}</span>
               <span className="text-[14px] font-medium">{t.author}</span>
             </figcaption>
           </figure>

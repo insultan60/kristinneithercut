@@ -2,24 +2,31 @@
 
 /* Warm cream and espresso, with terracotta kept for calls to action only (as on the Brandon v2 site) */
 @theme {
-  --color-cream: #f7f4ee;
-  --color-cream-2: #f1ece3;
-  --color-sand: #ebe3d6;
-  --color-sand-2: #e2d7c6;
-  --color-line: #e4dccf;
-  --color-ink: #1f1b18;
-  --color-espresso: #1c1815;
-  --color-espresso-2: #14110f;
-  --color-espresso-3: #2a2420;
-  --color-muted: #6f665d;
-  --color-taupe: #9a8d80;
-  --color-clay: #a4492b;
-  --color-clay-2: #8b3c22;
+  --color-cream: #f5f5f0;
+  --color-cream-2: #eeede6;
+  --color-sand: #e3e3d8;
+  --color-sand-2: #d8d8cf;
+  --color-line: #d8d8cf;
+  --color-ink: #2e3128;
+  --color-espresso: #2e3128;
+  --color-espresso-2: #24261f;
+  --color-espresso-3: #3a3d33;
+  --color-muted: #6b6d62;
+  --color-taupe: #9a9b8c;
+  --color-clay: #6e7253;
+  --color-clay-2: #585c42;
   --color-sage: #657457;
+  --color-stone: #eeebe3;
+  --color-stone-2: #f5f3ed;
+  --color-olive: #5e6850;
+  --color-olive-2: #4f5843;
+  --color-charcoal: #26231f;
+  --font-cond: var(--font-condensed), "Arial Narrow", sans-serif;
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-display), Georgia, serif;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-sm: 0; --radius-md: 0; --radius-lg: 0; --radius-xl: 0; --radius-2xl: 0; --radius-3xl: 0;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
@@ -27,7 +34,7 @@ body { background: var(--color-cream); color: var(--color-ink); }
 ::selection { background: var(--color-clay); color: #fff; }
 
 .tnum { font-variant-numeric: tabular-nums; }
-.display { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.022em; line-height: 1.04; }
+.display { font-family: var(--font-serif); font-weight: 300; letter-spacing: -0.022em; line-height: 1.04; }
 .display em, .serif-em em { font-style: italic; }
 
 /* Text over photography */
@@ -80,4 +87,56 @@ body { background: var(--color-cream); color: var(--color-ink); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn-shimmer::after, .kenburns { animation: none !important; }
+}
+
+/* Condensed caps for labels, numbers and small navigation (George & Gina style rhythm) */
+.cond { font-family: var(--font-cond); font-weight: 500; text-transform: uppercase; letter-spacing: .16em; }
+.cond-num { font-family: var(--font-cond); font-weight: 500; letter-spacing: -.01em; line-height: .9; }
+.display-light { font-family: var(--font-serif); font-weight: 300; letter-spacing: -0.025em; line-height: 1.02; }
+.display-light em { font-style: italic; }
+.motion .story-img { transition: opacity 1.6s var(--ease-soft), transform 7s linear; }
+
+/* ===== G&G-style homepage details ===== */
+@keyframes chapFill { from { width: 0 } to { width: 100% } }
+.chap-fill { width: 100%; }
+.motion .chap-fill { animation: chapFill 5.2s linear both; }
+/* Photo wipe: image is clipped from the bottom, then settles from a slight zoom */
+.motion .reveal .wipe { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s cubic-bezier(.76,0,.24,1); }
+.motion .reveal .wipe img { transform: scale(1.18); transition: transform 1.8s cubic-bezier(.22,1,.36,1); }
+.motion .reveal.in .wipe { clip-path: inset(0 0 0 0); }
+.motion .reveal.in .wipe img { transform: scale(1); }
+/* Buy/Sell panel: photo grows out from the centre on hover */
+.pour { clip-path: circle(0% at 50% 50%); transition: clip-path 1s cubic-bezier(.76,0,.24,1); }
+.path:hover .pour, .path:focus-visible .pour { clip-path: circle(75% at 50% 50%); }
+.path .path-t { transition: color .7s; }
+.path:hover .path-t, .path:focus-visible .path-t { color: #f4f3ec; }
+/* Underline-only form fields */
+.line-field { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.28); padding: 10px 2px; color: #fff; font-size: 16px; outline: none; border-radius: 0; transition: border-color .3s; }
+.line-field:focus { border-color: #fff; }
+.line-field option { color: #26231f; }
+/* The homepage has its own contact section, so skip the footer's contact band there */
+body:has(#home-contact) .footer-cta { display: none; }
+
+/* Ranking squares: zoom in from the country to Burbank as the section scrolls
+   into view. The outer box draws first, California settles inside it, then
+   Burbank drops in and glows once. Fires on the parent Reveal's .in class. */
+.rank-us, .rank-ca, .rank-bb, .rank-lbl{
+  transition:opacity 900ms cubic-bezier(.22,1,.36,1), transform 1100ms cubic-bezier(.22,1,.36,1);
+}
+.rank-us{ opacity:0; transform:scale(.92); }
+.rank-ca{ opacity:0; transform:scale(.8); transition-delay:450ms; }
+.rank-bb{ opacity:0; transform:scale(.4); transform-origin:center; transition-delay:950ms; }
+.rank-lbl{ opacity:0; transform:translateY(6px); }
+.rank-us > .rank-lbl{ transition-delay:300ms; }
+.rank-ca > .rank-lbl{ transition-delay:800ms; }
+.rank-bb > .rank-lbl{ transition-delay:1400ms; }
+.reveal.in .rank-us, .reveal.in .rank-ca, .reveal.in .rank-bb, .reveal.in .rank-lbl{ opacity:1; transform:none; }
+.reveal.in .rank-bb{ animation:rank-glow 1.6s ease-out 1.9s 1; }
+@keyframes rank-glow{
+  0%{ box-shadow:0 0 0 0 rgba(201,203,180,.55); }
+  100%{ box-shadow:0 0 0 22px rgba(201,203,180,0); }
+}
+@media (prefers-reduced-motion:reduce){
+  .rank-us, .rank-ca, .rank-bb, .rank-lbl{ opacity:1; transform:none; transition:none; }
+  .reveal.in .rank-bb{ animation:none; }
 }

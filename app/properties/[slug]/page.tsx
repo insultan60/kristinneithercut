@@ -47,7 +47,7 @@ export default async function PropertyPage({ params }: PageProps<"/properties/[s
           </nav>
           <div className="mt-8 flex flex-col gap-8 border-b border-line pb-12 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <span className="rounded-full bg-ink px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-white uppercase">{l.status}</span>
+              <span className=" bg-ink px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-white uppercase">{l.status}</span>
               <h1 className="display mt-6 text-[42px] md:text-[68px]">{l.street}</h1>
               <p className="mt-3 flex items-center gap-2 text-[13px] font-medium tracking-[0.14em] text-muted uppercase"><IconPin className="h-4 w-4" />{l.city}, CA {l.zip}</p>
             </div>
@@ -63,7 +63,7 @@ export default async function PropertyPage({ params }: PageProps<"/properties/[s
             <div>
               <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {facts.map(([k, v]) => (
-                  <div key={k} className="rounded-2xl bg-cream-2 px-5 py-4">
+                  <div key={k} className=" bg-cream-2 px-5 py-4">
                     <dt className="text-[10.5px] font-semibold tracking-[0.18em] text-muted uppercase">{k}</dt>
                     <dd className="tnum mt-1.5 font-serif text-[21px]">{v}</dd>
                   </div>
@@ -80,7 +80,7 @@ export default async function PropertyPage({ params }: PageProps<"/properties/[s
               {l.details.length > 0 && (
                 <div className="mt-16">
                   <Eyebrow index="02">Features &amp; Amenities</Eyebrow>
-                  <dl className="mt-7 overflow-hidden rounded-[22px] border border-line bg-white">
+                  <dl className="mt-7 overflow-hidden border border-line bg-white">
                     {l.details.map(([k, v], i) => (
                       <div key={k + v} className={`grid gap-1 px-6 py-4 text-[14.5px] sm:grid-cols-[210px_1fr] ${i ? "border-t border-line" : ""}`}>
                         <dt className="text-muted">{k}</dt>

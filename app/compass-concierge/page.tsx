@@ -27,7 +27,7 @@ export default function ConciergePage() {
           <Reveal><SectionHead index="01" eyebrow="Why Concierge" title="Smart, Fast," italic="Transparent, Easy" /></Reveal>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {concierge.pillars.map(([t, d], i) => (
-              <Reveal key={t} delay={i * 80} className="rounded-[26px] border border-line bg-white p-8">
+              <Reveal key={t} delay={i * 80} className=" border border-line bg-white p-8">
                 <span className="tnum font-serif text-[15px] text-taupe">0{i + 1}</span>
                 <h2 className="mt-8 font-serif text-[32px] italic">{t}</h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-muted">{d}</p>
@@ -43,7 +43,7 @@ export default function ConciergePage() {
           <ul className="grid gap-x-8 sm:grid-cols-2">
             {concierge.services.map((s) => (
               <li key={s} className="flex items-center gap-3 border-b border-white/10 py-4 text-[15px] text-white/85">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#e0b39b]" />{s}
+                <span className="h-1.5 w-1.5 rounded-full bg-[#c9cbb4]" />{s}
               </li>
             ))}
           </ul>

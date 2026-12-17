@@ -47,7 +47,7 @@ export default function Hero() {
               <a href={tel} className="font-semibold text-white underline-offset-4 hover:underline">{agent.phone}</a>
             </p>
           </div>
-          <dl className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-white/15 bg-white/10 backdrop-blur-md">
+          <dl className="grid grid-cols-3 gap-px overflow-hidden border border-white/15 bg-white/10 backdrop-blur-md">
             {STATS.map((s) => (
               <div key={s.t} className="bg-espresso/40 px-5 py-4 md:px-7">
                 <dt className="font-serif text-[26px] leading-none text-white md:text-[32px]">{s.n}</dt>

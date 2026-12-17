@@ -7,14 +7,14 @@ export default function ListingCard({ l, priority = false }: { l: Listing; prior
   return (
     <Link
       href={`/properties/${l.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-[26px] border border-line bg-white transition-colors duration-300 hover:border-ink/25"
+      className="group flex h-full flex-col overflow-hidden border border-line bg-white transition-colors duration-300 hover:border-ink/25"
     >
       <div className="img-zoom relative h-[280px] w-full overflow-hidden bg-sand md:h-[320px]">
         {l.photos[0] && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={l.photos[0]} alt={`${l.street}, ${l.city}`} loading={priority ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover" />
         )}
-        <span className="absolute top-5 left-5 rounded-full bg-white/92 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-ink uppercase backdrop-blur">
+        <span className="absolute top-5 left-5 bg-white/92 px-4 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-ink uppercase backdrop-blur">
           {l.status}
         </span>
       </div>
@@ -32,7 +32,7 @@ export default function ListingCard({ l, priority = false }: { l: Listing; prior
             {l.baths && <span className="flex items-center gap-1.5"><IconBath className="h-4 w-4 text-taupe" />{l.baths} Ba</span>}
             {l.sqft && <span className="flex items-center gap-1.5"><IconRuler className="h-4 w-4 text-taupe" />{l.sqft} Sqft</span>}
           </div>
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/20 transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-white">
+          <span className="grid h-10 w-10 shrink-0 place-items-center border border-ink/20 transition-colors duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-white">
             <IconArrowUR className="h-4 w-4" />
           </span>
         </div>

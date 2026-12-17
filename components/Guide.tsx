@@ -25,13 +25,13 @@ export default function Guide({ which, image }: { which: "buyers" | "sellers"; i
             <ol className="mt-6 space-y-1">
               {g.steps.map((s) => (
                 <li key={s.n}>
-                  <a href={`#step-${s.n}`} className="flex gap-4 rounded-xl px-3 py-2.5 text-[14.5px] transition hover:bg-cream-2">
+                  <a href={`#step-${s.n}`} className="flex gap-4 px-3 py-2.5 text-[14.5px] transition hover:bg-cream-2">
                     <span className="tnum w-6 text-taupe">{String(s.n).padStart(2, "0")}</span>{s.title}
                   </a>
                 </li>
               ))}
             </ol>
-            <div className="mt-8 rounded-[22px] bg-espresso p-6 text-white">
+            <div className="mt-8 bg-espresso p-6 text-white">
               <p className="font-serif text-[22px] leading-tight">Questions about your next move?</p>
               <CtaButton href="/contact" className="mt-5 w-full">Let&apos;s Connect</CtaButton>
             </div>
@@ -44,7 +44,7 @@ export default function Guide({ which, image }: { which: "buyers" | "sellers"; i
             <div className="mt-14 space-y-5">
               {g.steps.map((s) => (
                 <Reveal key={s.n}>
-                  <article id={`step-${s.n}`} className="scroll-mt-28 rounded-[26px] border border-line bg-white p-8 md:p-10">
+                  <article id={`step-${s.n}`} className="scroll-mt-28 border border-line bg-white p-8 md:p-10">
                     <div className="flex items-baseline gap-5">
                       <span className="tnum font-serif text-[44px] leading-none text-taupe/60 italic">{String(s.n).padStart(2, "0")}</span>
                       <h2 className="font-serif text-[28px] leading-tight md:text-[34px]">{s.title}</h2>

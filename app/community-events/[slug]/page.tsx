@@ -27,7 +27,7 @@ export default async function EventPage({ params }: PageProps<"/community-events
       <section className="px-5 py-20 md:px-10">
         <div className="mx-auto max-w-3xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {e.image && <img src={e.image} alt={e.title} className="w-full rounded-[26px]" />}
+          {e.image && <img src={e.image} alt={e.title} className="w-full" />}
           {(e.body as string[]).map((p) => <p key={p.slice(0, 30)} className="mt-8 text-[17px] leading-[1.8] text-ink/80">{p}</p>)}
           <div className="mt-12"><GhostButton href="/community-events">← All Events</GhostButton></div>
         </div>
@@ -35,7 +35,7 @@ export default async function EventPage({ params }: PageProps<"/community-events
       <section className="bg-cream-2 px-5 py-20 md:px-10">
         <div className="mx-auto grid max-w-[1280px] gap-6 md:grid-cols-3">
           {others.map((o) => (
-            <Link key={o.slug} href={`/community-events/${o.slug}`} className="group overflow-hidden rounded-[26px] border border-line bg-white">
+            <Link key={o.slug} href={`/community-events/${o.slug}`} className="group overflow-hidden border border-line bg-white">
               <div className="img-zoom aspect-[4/3] overflow-hidden bg-sand">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {o.image && <img src={o.image} alt="" className="h-full w-full object-cover" />}

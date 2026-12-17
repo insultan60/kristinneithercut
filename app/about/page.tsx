@@ -22,11 +22,11 @@ export default function AboutPage() {
       <section className="px-5 py-24 md:px-10 md:py-32">
         <div className="mx-auto grid max-w-[1280px] gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <Reveal className="relative lg:sticky lg:top-28 lg:self-start">
-            <div className="h-[520px] overflow-hidden rounded-[30px] md:h-[720px]">
+            <div className="h-[520px] overflow-hidden md:h-[720px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={agent.portrait} alt={agent.name} className="h-full w-full bg-sand object-cover object-top" />
             </div>
-            <div className="absolute right-5 bottom-5 left-5 flex items-center justify-between gap-4 rounded-2xl border border-white/20 bg-espresso/60 px-6 py-4 text-white backdrop-blur-md">
+            <div className="absolute right-5 bottom-5 left-5 flex items-center justify-between gap-4 border border-white/20 bg-espresso/60 px-6 py-4 text-white backdrop-blur-md">
               <div>
                 <p className="text-[10px] font-semibold tracking-[0.3em] text-white/70 uppercase">{agent.name}</p>
                 <p className="mt-1.5 font-serif text-lg">{agent.brokerage} · CA DRE# {agent.dre}</p>
@@ -42,7 +42,7 @@ export default function AboutPage() {
             ))}
             <div className="mt-12 grid grid-cols-3 gap-3">
               {STATS.map((s) => (
-                <div key={s.t} className="rounded-2xl bg-cream-2 p-5">
+                <div key={s.t} className=" bg-cream-2 p-5">
                   <p className="font-serif text-[30px] leading-none md:text-[40px]">{s.n}</p>
                   <p className="mt-3 text-[12.5px] leading-snug text-muted">{s.t}</p>
                 </div>

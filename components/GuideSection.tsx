@@ -11,11 +11,11 @@ export default function GuideSection({ which, index, image, flip = false }: { wh
     <section className={`px-5 py-24 md:px-10 md:py-28 ${flip ? "bg-cream-2" : ""}`}>
       <div className={`mx-auto grid max-w-[1280px] items-center gap-12 lg:grid-cols-2 lg:gap-20 ${flip ? "lg:[&>*:first-child]:order-2" : ""}`}>
         <Reveal className="relative">
-          <div className="img-zoom h-[420px] overflow-hidden rounded-[30px] md:h-[600px]">
+          <div className="img-zoom h-[420px] overflow-hidden md:h-[600px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={image} alt="" loading="lazy" className="h-full w-full object-cover" />
           </div>
-          <div className="absolute -bottom-6 left-6 rounded-2xl bg-espresso px-6 py-5 text-white shadow-2xl md:left-10">
+          <div className="absolute -bottom-6 left-6 bg-espresso px-6 py-5 text-white shadow-2xl md:left-10">
             <p className="font-serif text-[40px] leading-none">{g.steps.length}</p>
             <p className="mt-1 text-[11px] tracking-[0.2em] text-white/60 uppercase">Steps</p>
           </div>

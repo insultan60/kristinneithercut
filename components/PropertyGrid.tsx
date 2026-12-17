@@ -48,7 +48,7 @@ export default function PropertyGrid({
                 role="tab"
                 aria-selected={tab === i}
                 onClick={() => { setTab(i); setShown(limit ?? 12); }}
-                className={`rounded-full border px-5 py-2.5 text-[13px] font-medium transition ${
+                className={` border px-5 py-2.5 text-[13px] font-medium transition ${
                   tab === i ? "border-ink bg-ink text-white" : "border-ink/20 text-ink hover:border-ink"
                 }`}
               >
@@ -64,7 +64,7 @@ export default function PropertyGrid({
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search address, city, ZIP or MLS #"
             aria-label="Search properties"
-            className="w-full rounded-full border border-ink/20 bg-white px-5 py-3 text-sm outline-none placeholder:text-muted focus:border-ink sm:w-96"
+            className="w-full border border-ink/20 bg-white px-5 py-3 text-sm outline-none placeholder:text-muted focus:border-ink sm:w-96"
           />
         )}
       </div>
@@ -78,7 +78,7 @@ export default function PropertyGrid({
 
       {paged && shown < list.length && (
         <div className="mt-16 text-center">
-          <button onClick={() => setShown(shown + 12)} className="rounded-full border border-ink/25 px-8 py-4 text-[13px] font-semibold transition hover:border-ink hover:bg-ink hover:text-white">
+          <button onClick={() => setShown(shown + 12)} className=" border border-ink/25 px-8 py-4 text-[13px] font-semibold transition hover:border-ink hover:bg-ink hover:text-white">
             Load more <span className="text-muted">({list.length - shown} more)</span>
           </button>
         </div>

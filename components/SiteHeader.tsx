@@ -29,7 +29,7 @@ export default function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 30);
+    const on = () => setScrolled(window.scrollY > (window.location.pathname.replace(/\/+$/, "") === "" ? window.innerHeight * 0.6 : 30));
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -42,19 +42,22 @@ export default function SiteHeader() {
     return () => window.removeEventListener("keydown", esc);
   }, [open]);
 
+  const home = true; // G&G-style bar on every page
+  const light = scrolled; // solid white bar once scrolled
   const isActive = (h: string) => path === h || path.startsWith(`${h}/`);
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 text-white transition-[background-color,box-shadow] duration-500 ${
-          scrolled ? "bg-espresso/95 shadow-[0_10px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl" : "bg-gradient-to-b from-espresso/60 to-transparent"
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ${
+          light ? "bg-white text-charcoal shadow-[0_1px_0_#d8d8cf]" : home && !scrolled ? "bg-gradient-to-b from-charcoal/55 to-transparent text-white" : "text-white"} ${
+          light || (home && !scrolled) ? "" : scrolled ? "bg-espresso/95 shadow-[0_10px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl" : "bg-gradient-to-b from-espresso/60 to-transparent"
         }`}
       >
         <div className={`mx-auto flex max-w-[1500px] items-center justify-between gap-6 px-5 transition-[height] duration-500 md:px-10 ${scrolled ? "h-[76px]" : "h-[92px]"}`}>
           <Link href="/" className="flex flex-col leading-none" aria-label={`${agent.name}, home`}>
             <span className="font-serif text-[23px] tracking-[-0.01em] whitespace-nowrap md:text-[26px]">Kristin Neithercut</span>
-            <span className="mt-1.5 text-[9px] font-semibold tracking-[0.38em] text-white/60 uppercase">Compass · Burbank</span>
+            <span className={`mt-1.5 text-[9px] font-semibold tracking-[0.38em] uppercase ${light ? "text-muted" : "text-white/60"}`}>Compass · Burbank</span>
           </Link>
 
           <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
@@ -62,7 +65,9 @@ export default function SiteHeader() {
               <Link
                 key={href}
                 href={href}
-                className={`relative rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors ${isActive(href) ? "bg-white/10 text-white" : "text-white/80 hover:text-white"}`}
+                className={home
+                  ? `cond relative px-3.5 py-2 text-[13px] after:absolute after:inset-x-3.5 after:bottom-1 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 ${light ? "text-charcoal" : "text-white"}`
+                  : `relative px-4 py-2 text-[13.5px] font-medium transition-colors ${isActive(href) ? "bg-white/10 text-white" : "text-white/80 hover:text-white"}`}
               >
                 {label}
               </Link>
@@ -70,17 +75,17 @@ export default function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href={tel} className="hidden items-center gap-2 text-[13.5px] font-medium text-white/85 hover:text-white lg:flex">
+            <a href={tel} className={`hidden items-center gap-2 text-[13.5px] font-medium lg:flex ${light ? "text-charcoal/80 hover:text-charcoal" : "text-white/85 hover:text-white"}`}>
               <IconPhone className="h-4 w-4" /> {agent.phone}
             </a>
-            <Link href="/contact" className="btn-shimmer hidden rounded-full bg-clay px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-clay-2 sm:inline-block">
+            <Link href="/contact" className={home ? "cond hidden bg-charcoal px-6 py-3.5 text-[14px] font-semibold !tracking-[0.19em] text-white transition hover:bg-[#1b1916] sm:inline-block" : "btn-shimmer hidden bg-clay px-6 py-3 text-[13px] font-semibold text-white transition hover:bg-clay-2 sm:inline-block"}>
               Book a Consultation
             </Link>
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
               aria-expanded={open}
-              className="flex items-center gap-2.5 rounded-full border border-white/30 px-4 py-2.5 text-[11px] font-semibold tracking-[0.24em] uppercase transition hover:border-white/70"
+              className={`flex items-center gap-2.5 ${home ? "" : ""} border ${light ? "border-charcoal/30 hover:border-charcoal" : "border-white/30 hover:border-white/70"} px-4 py-2.5 text-[11px] font-semibold tracking-[0.24em] uppercase transition`}
             >
               <span className="flex flex-col gap-[4px]" aria-hidden>
                 <span className="h-px w-4 bg-current" />
@@ -102,7 +107,7 @@ export default function SiteHeader() {
         >
           <div className="flex items-center justify-between px-8 py-7">
             <span className="font-serif text-2xl">Kristin Neithercut</span>
-            <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center rounded-full border border-white/25 text-lg hover:border-white/70" aria-label="Close menu">✕</button>
+            <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center border border-white/25 text-lg hover:border-white/70" aria-label="Close menu">✕</button>
           </div>
           <div className="grid flex-1 gap-10 px-8 pt-4 pb-10 sm:grid-cols-2">
             {DRAWER.map(([group, links], gi) => (

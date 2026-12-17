@@ -20,7 +20,7 @@ export default function ContactPage() {
           </div>
           <aside className="space-y-5 lg:pt-28">
             <AgentCard heading="Contact Details" cta="Call Kristin" />
-            <div className="flex gap-4 rounded-[26px] border border-line bg-white p-7 text-[14.5px]">
+            <div className="flex gap-4 border border-line bg-white p-7 text-[14.5px]">
               <IconPin className="mt-0.5 h-5 w-5 shrink-0 text-taupe" />
               <div>
                 <p className="text-[10px] font-semibold tracking-[0.3em] text-muted uppercase">Office</p>
