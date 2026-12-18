@@ -50,15 +50,15 @@ export default function SiteHeader() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,color] duration-500 ${
-          light ? "bg-white text-charcoal shadow-[0_1px_0_#d8d8cf]" : home && !scrolled ? "bg-gradient-to-b from-charcoal/55 to-transparent text-white" : "text-white"} ${
+          light ? "bg-white text-charcoal shadow-[0_1px_0_#d8d8cf]" : home && !scrolled ? "bg-charcoal md:bg-transparent md:bg-gradient-to-b md:from-charcoal/55 md:to-transparent text-white" : "text-white"} ${
           light || (home && !scrolled) ? "" : scrolled ? "bg-espresso/95 shadow-[0_10px_40px_rgba(0,0,0,0.35)] backdrop-blur-xl" : "bg-gradient-to-b from-espresso/60 to-transparent"
         }`}
       >
-        <div className={`mx-auto flex max-w-[1500px] items-center justify-between gap-6 px-5 transition-[height] duration-500 md:px-10 ${scrolled ? "h-[76px]" : "h-[92px]"}`}>
+        <div className={`mx-auto flex max-w-[1500px] items-center justify-between gap-6 px-5 transition-[height] duration-500 md:px-10 h-[68px] ${scrolled ? "md:h-[76px]" : "md:h-[92px]"}`}>
           <Link href="/" className="flex flex-col leading-none" aria-label={`${agent.name}, home`}>
             {/* Kristin's own KN | Compass logo: black on the white bar, white over photos */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/logo-${light ? "black" : "white"}.png`} alt={`${agent.name}, Compass`} width={960} height={232} className="h-12 w-auto md:h-[62px]" />
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/logo-${light ? "black" : "white"}.png`} alt={`${agent.name}, Compass`} width={960} height={232} className="h-9 w-auto sm:h-11 md:h-[62px]" />
           </Link>
 
           <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">

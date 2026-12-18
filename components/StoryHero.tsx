@@ -94,26 +94,26 @@ export default function StoryHero({ frames, caption, href }: { frames: Frame[]; 
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(26,24,21,.72)_0%,rgba(26,24,21,.25)_34%,rgba(26,24,21,.3)_58%,rgba(26,24,21,.88)_100%)]" aria-hidden />
 
-        <div className="mx-auto flex h-full max-w-[1360px] flex-col justify-end px-5 pt-36 pb-8 md:px-10">
+        <div className="mx-auto flex h-full max-w-[1360px] flex-col justify-end px-5 pt-24 pb-6 md:px-10 md:pt-36 md:pb-8">
           <div className="rise mx-auto max-w-[1080px] text-center" style={{ opacity: 1 - Math.max(0, p - 0.7) / 0.3 }}>
             <p className="cond text-[13px] text-white/80 md:text-[14px]">{agent.brokerage} · Top 1% of agents in the U.S.</p>
-            <h1 className="display-light text-scrim mt-5 text-[42px] leading-[1.05] md:text-[clamp(56px,6vw,90px)]">
+            <h1 className="display-light text-scrim mt-4 text-[36px] leading-[1.05] sm:text-[42px] md:mt-5 md:text-[clamp(56px,6vw,90px)]">
               Burbank&rsquo;s <em>Trusted</em><br className="hidden md:block" /> Local Expert.
             </h1>
-            <p className="text-scrim-sm mx-auto mt-6 max-w-[540px] text-[16px] leading-relaxed font-light text-white/85">
+            <p className="text-scrim-sm mx-auto mt-4 max-w-[540px] text-[14.5px] md:mt-6 md:text-[16px] leading-relaxed font-light text-white/85">
               Kristin Neithercut at {agent.brokerage}. {about.intro}
             </p>
-            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <div className="mt-6 flex flex-col justify-center gap-2.5 sm:flex-row sm:gap-3 md:mt-9 [&>a]:min-h-[50px] md:[&>a]:min-h-[58px]">
               <SqButton href="/home-valuation" tone="stone">What&rsquo;s my home worth?</SqButton>
               <SqButton href="/contact" tone="line-light">Talk to Kristin</SqButton>
             </div>
           </div>
 
-          <div className="rise mt-16 flex flex-col gap-3 border-t border-white/25 pt-5 md:flex-row md:items-center md:justify-between" style={{ animationDelay: "300ms" }}>
+          <div className="rise mt-16 hidden flex-col gap-3 border-t md:flex border-white/25 pt-5 md:flex-row md:items-center md:justify-between" style={{ animationDelay: "300ms" }}>
             <a href={href} className="cond text-[12px] text-white/85 hover:text-white">Featured: {caption}</a>
             <a href={tel} className="cond text-[12px] text-white/85 hover:text-white">Call {agent.phone}</a>
           </div>
-          <ol className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 md:grid-cols-4">
+          <ol className="mt-6 grid grid-cols-4 gap-x-3 md:gap-x-5">
             {CHAPTERS.map((label, n) => {
               const fill = Math.min(1, Math.max(0, p * CHAPTERS.length - n));
               return (
@@ -123,7 +123,7 @@ export default function StoryHero({ frames, caption, href }: { frames: Frame[]; 
                       <span className="absolute inset-y-0 left-0 bg-white" style={{ width: `${fill * 100}%` }} />
                     </span>
                     <span className={`mt-3 flex gap-3 transition-colors ${n === active ? "text-white" : "text-white/55 hover:text-white/80"}`}>
-                      <span className="font-serif text-[15px] font-light !tracking-normal">{String(n + 1).padStart(2, "0")}</span>{label}
+                      <span className="font-serif text-[15px] font-light !tracking-normal">{String(n + 1).padStart(2, "0")}</span><span className="hidden md:inline">{label}</span>
                     </span>
                   </button>
                 </li>
