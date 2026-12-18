@@ -36,8 +36,8 @@ export default function SiteFooter() {
         <div className="mx-auto max-w-[1280px] px-5 pt-20 pb-10 md:px-10">
           <div className="grid gap-12 lg:grid-cols-[1.4fr_0.7fr_0.7fr_0.8fr_1.3fr]">
             <div>
-              <p className="font-serif text-[32px] leading-none">Kristin Neithercut</p>
-              <p className="mt-2 text-[10px] font-semibold tracking-[0.36em] text-white/50 uppercase">Compass · Burbank</p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/logo-white.png`} alt={`${agent.name}, Compass`} width={960} height={232} className="h-16 w-auto" />
               <p className="mt-6 max-w-sm text-[14px] leading-relaxed text-white/60">{agent.tagline}.</p>
             </div>
             {COLS.map(([h, links]) => (

@@ -56,8 +56,9 @@ export default function SiteHeader() {
       >
         <div className={`mx-auto flex max-w-[1500px] items-center justify-between gap-6 px-5 transition-[height] duration-500 md:px-10 ${scrolled ? "h-[76px]" : "h-[92px]"}`}>
           <Link href="/" className="flex flex-col leading-none" aria-label={`${agent.name}, home`}>
-            <span className="font-serif text-[23px] tracking-[-0.01em] whitespace-nowrap md:text-[26px]">Kristin Neithercut</span>
-            <span className={`mt-1.5 text-[9px] font-semibold tracking-[0.38em] uppercase ${light ? "text-muted" : "text-white/60"}`}>Compass · Burbank</span>
+            {/* Kristin's own KN | Compass logo: black on the white bar, white over photos */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/logo-${light ? "black" : "white"}.png`} alt={`${agent.name}, Compass`} width={960} height={232} className="h-12 w-auto md:h-[62px]" />
           </Link>
 
           <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
@@ -106,7 +107,8 @@ export default function SiteHeader() {
           aria-label="Site menu"
         >
           <div className="flex items-center justify-between px-8 py-7">
-            <span className="font-serif text-2xl">Kristin Neithercut</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/brand/logo-white.png`} alt={`${agent.name}, Compass`} width={960} height={232} className="h-11 w-auto" />
             <button onClick={() => setOpen(false)} className="grid h-11 w-11 place-items-center border border-white/25 text-lg hover:border-white/70" aria-label="Close menu">✕</button>
           </div>
           <div className="grid flex-1 gap-10 px-8 pt-4 pb-10 sm:grid-cols-2">
